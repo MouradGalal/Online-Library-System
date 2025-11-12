@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Instance folder
+instance/
+
+# Database file
+library.db
+
+# IDE / Editor specific
+.idea/
+.vscode/
+*.swp
+

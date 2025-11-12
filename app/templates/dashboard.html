@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>My Borrowed Books</h1>
+    <p>Hello, <strong>{{ current_user.username }}</strong>! Here are the books you currently have on loan.</p>
+    
+    {% if records %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.book.title }}</td>
+                <td>{{ record.book.author }}</td>
+                <td>
+                    <form action="{{ url_for('main.return_book', borrowing_id=record.id) }}" method="post">
+                        <button type="submit" class="btn btn-warning btn-sm">Return</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        You have not borrowed any books yet. Go to the <a href="{{ url_for('main.index') }}" class="alert-link">catalog</a> to find a book.
+    </div>
+    {% endif %}
+{% endblock %}
+
